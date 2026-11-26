@@ -55,7 +55,7 @@ export const projectsData: Project[] = [
                 description: "Web application for managing agents, datasets, API keys with agent chat testing.",
                 image: mechaAgentClientImage.src,
                 imageAlt: "Mecha Agent Client screenshot",
-                techStack: ["Svelte", "TypeScript", "Tailwind CSS", "Skeleton UI", "Auth.js"],
+                techStack: ["Svelte", "TypeScript", "Tailwind CSS", "Skeleton UI"],
                 repoUrl: "https://github.com/AbdulrhmanGoni/mecha_agent_client",
             },
             {

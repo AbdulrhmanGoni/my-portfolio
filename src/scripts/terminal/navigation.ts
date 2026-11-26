@@ -28,7 +28,6 @@ export function wireHashLinks() {
       }
       e.preventDefault();
       scrollToId(id);
-      history.replaceState(null, "", `#${id}`);
     });
   });
 
