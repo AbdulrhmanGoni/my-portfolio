@@ -43,10 +43,6 @@ export function runCommand(raw: string): CommandResult {
     case "project":
       scrollToId("projects");
       return focusPane();
-    case "skills":
-    case "skill":
-      scrollToId("skills");
-      return focusPane();
     case "contact":
     case "mail":
       scrollToId("home");
@@ -66,12 +62,8 @@ export function runCommand(raw: string): CommandResult {
         scrollToId("projects");
         return focusPane("denokv-gui-client\nmecha-agent\nllms-tdm\nam-store");
       }
-      if (/skill/.test(argStr)) {
-        scrollToId("skills");
-        return focusPane();
-      }
       if (!argStr || argStr === "." || argStr === "./" || argStr === "/") {
-        return atPrompt("home.sh\nprojects/\nskills.json");
+        return atPrompt("home.sh\nprojects/");
       }
       return atPrompt(`ls: cannot access '${argStr}': No such file or directory`);
     case "cd": {
@@ -82,10 +74,6 @@ export function runCommand(raw: string): CommandResult {
       }
       if (target.includes("project")) {
         scrollToId("projects");
-        return focusPane();
-      }
-      if (target.includes("skill")) {
-        scrollToId("skills");
         return focusPane();
       }
       return atPrompt(`cd: no such file or directory: ${args[0] ?? ""}`);

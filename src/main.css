@@ -1034,63 +1034,6 @@ img {
   }
 }
 
-/* ── Skills ── */
-
-.skills-group {
-  margin-bottom: 1.5rem;
-
-  h2 {
-    font-size: 13px;
-    color: var(--color-primary);
-    font-weight: 600;
-    margin-bottom: 0.7rem;
-
-    &::before {
-      content: "▸ ";
-    }
-  }
-
-  .skills-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.65rem;
-  }
-}
-
-.skill-box {
-  width: 92px;
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-  padding: 0.7rem 0.5rem 0.55rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.45rem;
-  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
-
-  &:hover {
-    border-color: var(--color-primary);
-    box-shadow: 0 0 16px color-mix(in srgb, var(--color-primary) 18%, transparent);
-    transform: translateY(-2px);
-  }
-
-  img {
-    height: 36px;
-    object-fit: contain;
-  }
-
-  .skill-name {
-    font-size: 10px;
-    text-align: center;
-    color: var(--color-muted-foreground);
-    line-height: 1.3;
-  }
-
-  &:hover .skill-name {
-    color: var(--color-foreground);
-  }
-}
-
 /* ── Boot + dialogs ── */
 
 .boot-screen {
@@ -1272,10 +1215,6 @@ img {
 @container (max-width: 520px) {
   .hero-name {
     font-size: 1.7rem;
-  }
-
-  .skill-box {
-    width: 78px;
   }
 }
 

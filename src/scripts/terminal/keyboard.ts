@@ -47,6 +47,5 @@ export function wireKeyboard(win: AppWindow | undefined) {
 
     if (e.key === "1") scrollToId("home");
     if (e.key === "2") scrollToId("projects");
-    if (e.key === "3") scrollToId("skills");
   });
 }
