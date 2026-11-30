@@ -10,8 +10,6 @@ import mechaAgentServerImage from "../assets/projects-images/mecha-agent.webp";
 import mechaAgentClientImage from "../assets/projects-images/mecha-agent-client.webp";
 import mechaAgentDocsImage from "../assets/projects-images/mecha-agent-docs.webp";
 import mechaAgentInferenceClientImage from "../assets/projects-images/mecha-agent-inference-client.webp";
-import llmsTdmServerImage from "../assets/projects-images/llms-tdm-server.webp";
-import llmsTdmAppImage from "../assets/projects-images/llms-tdm-app.webp";
 import amStoreClientImage from "../assets/projects-images/am-store-client.webp";
 import amStoreAdminImage from "../assets/projects-images/am-store-admin.webp";
 import amStoreServerImage from "../assets/projects-images/am-store-server.webp";
@@ -117,28 +115,6 @@ export const projectsData: Project[] = [
                 imageAlt: "Mecha Agent Inference Client screenshot",
                 techStack: ["TypeScript", "Next.js", "Sveltekit"],
                 repoUrl: "https://github.com/AbdulrhmanGoni/mecha_agent_inference_client",
-            }
-        ]
-    },
-    {
-        name: "LLMs Training Dataset Manager",
-        description: "A web application designed for creating, managing, exporting training datasets in various formats optimized for Large Language Models and RAG systems.",
-        components: [
-            {
-                name: "LLMs TDM Server",
-                description: "Backend API for datasets managing, processing, and format conversion.",
-                image: llmsTdmServerImage.src,
-                imageAlt: "LLMs TDM Server image",
-                techStack: ["Bun", "MongoDB", "Docker", "TypeScript"],
-                repoUrl: "https://github.com/abdulrhmangoni/LLMs-TDM-Server",
-            },
-            {
-                name: "LLMs TDM Application",
-                description: "Web interface for managing datasets",
-                image: llmsTdmAppImage.src,
-                imageAlt: "LLMs TDM Application",
-                techStack: ["Next.js", "TypeScript", "Shadcn/ui"],
-                repoUrl: "https://github.com/abdulrhmangoni/LLMs-TDM-App",
             }
         ]
     },
