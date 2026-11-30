@@ -958,6 +958,119 @@ img {
     object-fit: cover;
     object-position: top;
   }
+
+  .project-carousel {
+    position: relative;
+  }
+
+  .project-carousel-track {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .project-carousel-slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+
+    img {
+      height: auto;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+  }
+
+  .project-carousel-controls {
+    position: absolute;
+    left: 50%;
+    bottom: 10px;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px 4px;
+    transform: translateX(-50%);
+    background: color-mix(in srgb, var(--color-background) 72%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-border) 80%, transparent);
+    backdrop-filter: blur(4px);
+  }
+
+  .project-carousel-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-primary);
+    opacity: 0.75;
+    cursor: pointer;
+    transition: opacity 0.2s;
+
+    svg {
+      display: block;
+      width: 14px;
+      height: 14px;
+    }
+
+    &:hover {
+      opacity: 1;
+    }
+
+    &:disabled {
+      opacity: 0.25;
+      cursor: default;
+    }
+  }
+
+  .project-carousel-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 2px;
+  }
+
+  .project-carousel-dot {
+    position: relative;
+    width: 6px;
+    height: 6px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-muted-foreground);
+    opacity: 0.45;
+    cursor: pointer;
+    transition: opacity 0.2s, background-color 0.2s, transform 0.2s;
+
+    /* Widen the hit area without changing the dot size. */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -7px -3px;
+    }
+
+    &:hover {
+      opacity: 0.8;
+    }
+
+    &[aria-current="true"] {
+      background: var(--color-primary);
+      opacity: 1;
+      transform: scale(1.25);
+    }
+  }
 }
 
 .project-body {

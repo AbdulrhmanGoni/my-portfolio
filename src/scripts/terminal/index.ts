@@ -1,6 +1,7 @@
 import { getAppWindow } from "../windows";
 import { playBoot } from "./boot";
 import { wireCommandBar } from "./command-bar";
+import { wireProjectCarousels } from "./carousel";
 import { contentPane, helpDialog } from "./dom";
 import { wireHelpDialog } from "./help";
 import { wireKeyboard } from "./keyboard";
@@ -19,3 +20,4 @@ wireCommandBar();
 wireKeyboard(terminalWindow);
 wireHelpDialog();
 wireHashLinks();
+wireProjectCarousels();

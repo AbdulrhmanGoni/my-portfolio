@@ -1,4 +1,11 @@
-import denoKvGuiClientImage from "../assets/projects-images/kv-entries-table-dark.webp";
+import denoKvEntriesTableImage from "../assets/projects-images/kv-entries-table-dark.webp";
+import denoKvDisplayEntryDialogImage from "../assets/projects-images/display-kv-entry-dialog-dark.webp";
+import denoKvBrowsingParamsDialogImage from "../assets/projects-images/browsing-params-dialog-dark.webp";
+import denoKvAddEntryFormImage from "../assets/projects-images/add-kv-entry-form-dark.webp";
+import denoKvEditEntryDialogImage from "../assets/projects-images/edit-kv-entry-dialog-dark.webp";
+import denoKvEnqueueMessageDialogImage from "../assets/projects-images/enqueue-message-dialog-dark.webp";
+import denoKvAtomicOperationsDialogImage from "../assets/projects-images/atomic-operations-dialog-dark.webp";
+import denoKvWatchedKeysDialogImage from "../assets/projects-images/watched-keys-dialog-dark.webp";
 import mechaAgentServerImage from "../assets/projects-images/mecha-agent.webp";
 import mechaAgentClientImage from "../assets/projects-images/mecha-agent-client.webp";
 import mechaAgentDocsImage from "../assets/projects-images/mecha-agent-docs.webp";
@@ -9,6 +16,11 @@ import amStoreClientImage from "../assets/projects-images/am-store-client.webp";
 import amStoreAdminImage from "../assets/projects-images/am-store-admin.webp";
 import amStoreServerImage from "../assets/projects-images/am-store-server.webp";
 import amStoreLibraryImage from "../assets/projects-images/am-store-library.webp";
+
+export type ProjectImage = {
+    src: string;
+    alt: string;
+}
 
 export type ProjectData = {
     name: string;
@@ -24,14 +36,46 @@ export type ProjectData = {
 export type Project =
     Pick<ProjectData, "name" | "description" | "docsUrl" | "liveUrl"> &
     Partial<Pick<ProjectData, "image" | "imageAlt" | "techStack" | "repoUrl">> &
-    { components?: ProjectData[] }
+    { images?: ProjectImage[]; components?: ProjectData[] }
 
 export const projectsData: Project[] = [
     {
         name: "Deno KV GUI Client",
         description: "Open Source cross-platform desktop application client for browsing, managing, and performing CRUD operations on Deno KV databases with a modern user interface.",
-        image: denoKvGuiClientImage.src,
-        imageAlt: "Deno KV GUI Client Interface",
+        images: [
+            {
+                src: denoKvEntriesTableImage.src,
+                alt: "KV entries table screenshot",
+            },
+            {
+                src: denoKvDisplayEntryDialogImage.src,
+                alt: "Display KV entry form screenshot",
+            },
+            {
+                src: denoKvBrowsingParamsDialogImage.src,
+                alt: "Browsing params dialog screenshot",
+            },
+            {
+                src: denoKvAddEntryFormImage.src,
+                alt: "Add KV entry form screenshot",
+            },
+            {
+                src: denoKvEditEntryDialogImage.src,
+                alt: "Edit KV entry form screenshot",
+            },
+            {
+                src: denoKvEnqueueMessageDialogImage.src,
+                alt: "Enqueue message dialog screenshot",
+            },
+            {
+                src: denoKvAtomicOperationsDialogImage.src,
+                alt: "Atomic operations dialog screenshot",
+            },
+            {
+                src: denoKvWatchedKeysDialogImage.src,
+                alt: "Watched keys dialog screenshot",
+            },
+        ],
         techStack: ["Deno", "Node", "TypeScript", "Electron", "Svelte", "SQLite", "Playwright test", "Vitest"],
         repoUrl: "https://github.com/AbdulrhmanGoni/denokv-gui-client",
         liveUrl: "https://abdulrhmangoni.github.io/denokv-gui-client/",

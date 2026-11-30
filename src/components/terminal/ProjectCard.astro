@@ -2,6 +2,7 @@
 import type { Project } from "../../data/projects";
 import TermButton from "./TermButton.astro";
 import ProjectComponentCard from "./ProjectComponentCard.astro";
+import ProjectPreviewCarousel from "./ProjectPreviewCarousel.astro";
 import TechStackList from "./TechStackList.astro";
 
 interface Props {
@@ -10,21 +11,34 @@ interface Props {
 }
 
 const { project, index } = Astro.props;
+const previewImages = project.images?.length
+  ? project.images
+  : project.image
+    ? [{ src: project.image, alt: project.imageAlt ?? project.name }]
+    : [];
 ---
 
 <article class="project-card">
-  <div class={`project-main ${project.image ? "" : "no-preview"}`}>
+  <div class={`project-main ${previewImages.length ? "" : "no-preview"}`}>
     {
-      project.image && (
+      previewImages.length > 1 ? (
+        <div class="project-preview">
+          <ProjectPreviewCarousel
+            images={previewImages}
+            projectName={project.name}
+            eager={index === 0}
+          />
+        </div>
+      ) : previewImages.length === 1 ? (
         <div class="project-preview">
           <img
-            src={project.image}
-            alt={project.imageAlt}
+            src={previewImages[0].src}
+            alt={previewImages[0].alt}
             loading={index > 0 ? "lazy" : undefined}
             style="height: auto;"
           />
         </div>
-      )
+      ) : null
     }
     <div class="project-body">
       <h2 class="project-name">{project.name}</h2>
