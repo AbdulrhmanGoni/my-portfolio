@@ -51,7 +51,18 @@ import trashIcon from "../../assets/desktop/sidebar_applications/trash.webp";
         <SidebarIcon src={denokvGuiClientIcon.src} />
       </button>
     </li>
-    <li data-tooltip="OpenCode" tabindex="0" aria-label="OpenCode"><SidebarIcon src={opencodeIcon.src} /></li>
+    <li data-tooltip="OpenCode">
+      <button
+        id="opencode-app"
+        type="button"
+        data-dock-app="opencode"
+        aria-label="OpenCode"
+        aria-controls="opencode-window"
+        aria-expanded="false"
+      >
+        <SidebarIcon src={opencodeIcon.src} />
+      </button>
+    </li>
     <li data-tooltip="Settings" tabindex="0" aria-label="Settings"><SidebarIcon src={settingsIcon.src} /></li>
     <span class="separator-x"></span>
     <li data-tooltip="Trash" tabindex="0" aria-label="Trash">
