@@ -109,7 +109,7 @@ export const SESSIONS: DemoSession[] = [
       {
         id: "startup-3",
         role: "user",
-        text: "Let's build it! Start with the MVP: landing page, sign up, a paste box for the standup notes, a generated digest with blockers and owners, and a history of past digests. make no mistakes and make it secure please!",
+        text: "Nice! Go ahead and build it!\nRemember to make it secure and make no mistakes",
       },
       {
         id: "startup-4",
@@ -132,7 +132,7 @@ export const SESSIONS: DemoSession[] = [
       {
         id: "startup-5",
         role: "user",
-        text: "Great! I am gonna be rich now! Thanks Claude",
+        text: "Great! I am gonna be rich!\nThanks Claude",
       },
       {
         id: "startup-6",
