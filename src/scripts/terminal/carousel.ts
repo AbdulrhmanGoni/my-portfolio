@@ -1,6 +1,7 @@
 import { reducedMotion } from "./dom";
 
 const scrollBehavior: ScrollBehavior = reducedMotion ? "auto" : "smooth";
+const AUTO_SCROLL_INTERVAL = 20_000;
 
 function wireCarousel(carousel: HTMLElement) {
   const track = carousel.querySelector<HTMLElement>(
@@ -51,6 +52,14 @@ function wireCarousel(carousel: HTMLElement) {
     });
   };
 
+  let autoScrollTimer: ReturnType<typeof setInterval> | undefined;
+  const scheduleAutoScroll = () => {
+    if (autoScrollTimer !== undefined) clearInterval(autoScrollTimer);
+    autoScrollTimer = setInterval(() => {
+      goTo((indexAt(track.scrollLeft) + 1) % slideCount);
+    }, AUTO_SCROLL_INTERVAL);
+  };
+
   dots.forEach((dot, i) => {
     dot.addEventListener("click", () => goTo(i));
   });
@@ -67,6 +76,7 @@ function wireCarousel(carousel: HTMLElement) {
   track.addEventListener(
     "scroll",
     () => {
+      scheduleAutoScroll();
       cancelAnimationFrame(scrollFrame);
       scrollFrame = requestAnimationFrame(() =>
         setActive(indexAt(track.scrollLeft)),
@@ -89,6 +99,8 @@ function wireCarousel(carousel: HTMLElement) {
     track.scrollTo({ left: track.clientWidth * activeIndex, behavior: "auto" });
   });
   resizeObserver.observe(track);
+
+  scheduleAutoScroll();
 }
 
 export function wireProjectCarousels() {
