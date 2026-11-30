@@ -6,12 +6,10 @@ import { projectsData } from "../../data/projects.ts";
 
 <section id="projects" class="term-section">
   <div class="term-section-inner">
-    <CommandHeading command="ls ./projects" />
+    <CommandHeading command="ls ./projects" comment="Some of my projects" />
 
-    {
-      projectsData.map((project, i) => (
-        <ProjectCard project={project} index={i} />
-      ))
-    }
+    {projectsData.map((project, i) => (
+      <ProjectCard project={project} index={i} />
+    ))}
   </div>
 </section>
