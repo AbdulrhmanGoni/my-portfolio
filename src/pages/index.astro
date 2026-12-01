@@ -3,6 +3,7 @@ import "../main.css";
 import favicon from "../assets/favicon.png";
 import Topbar from "../components/desktop/Topbar.astro";
 import Sidebar from "../components/desktop/Sidebar.astro";
+import DesktopFilesIcons from "../components/desktop/DesktopFilesIcons.astro";
 import Terminal from "../components/terminal/Terminal.astro";
 import DenokvGuiClient from "../components/denokv-gui-client/DenokvGuiClient.astro";
 import Vscode from "../components/desktop/Vscode.astro";
@@ -56,6 +57,7 @@ import Opencode from "../components/opencode/Opencode.astro";
       <div>
         <Sidebar />
         <div class="desktop" data-desktop>
+          <DesktopFilesIcons />
           <Terminal />
           <DenokvGuiClient />
           <Vscode />

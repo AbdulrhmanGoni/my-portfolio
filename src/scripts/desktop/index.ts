@@ -1,9 +1,11 @@
 import { initAppWindows } from "../windows";
 import { wireEmbeddedApps } from "../windows/embedded-app";
+import { wireDesktopFilesIcons } from "./desktop-files-icons";
 import { wireSidebar } from "./sidebar";
 
 initAppWindows();
 wireSidebar();
+wireDesktopFilesIcons();
 wireEmbeddedApps();
 
 const clock = document.querySelector("[data-clock]");

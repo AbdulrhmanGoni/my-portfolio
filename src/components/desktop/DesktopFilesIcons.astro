@@ -1,0 +1,51 @@
+---
+// Decorative shortcuts listed in a column on the right edge of the desktop.
+// They can be selected but never opened; the assets live in
+// src/assets/desktop/icons.
+import folderIcon from "../../assets/desktop/icons/folder.png";
+import textIcon from "../../assets/desktop/icons/text-x-generic.png";
+import shellIcon from "../../assets/desktop/icons/application-x-shellscript.png";
+import pdfIcon from "../../assets/desktop/icons/application-pdf.png";
+import genericIcon from "../../assets/desktop/icons/application-x-generic.svg";
+
+// The icons are hidden below 768px. A <source> with a non-matching media query
+// is never fetched, so small screens keep the 1x1 transparent fallback — the
+// same trick SidebarIcon uses. Keep the breakpoint in sync with the
+// .desktop-files-icons rule in main.css.
+const pixel = "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=";
+
+type DesktopEntry = {
+  name: string;
+  src: string;
+};
+
+const entries: DesktopEntry[] = [
+  { name: "my-secrets.txt", src: textIcon.src },
+  { name: "denokv-gui-client", src: folderIcon.src },
+  { name: "mecha_agent", src: folderIcon.src },
+  { name: "OpenCode", src: folderIcon.src },
+  { name: "my-portfolio", src: folderIcon.src },
+  { name: "electron-builder", src: folderIcon.src },
+  { name: "resume.pdf", src: pdfIcon.src },
+  { name: "setup.sh", src: shellIcon.src },
+  { name: "wallpapers", src: folderIcon.src },
+  { name: "bilal@king.it", src: folderIcon.src },
+  { name: "runtime-raw-tcp-test.code-workspace", src: genericIcon.src },
+  { name: "zig-playground", src: folderIcon.src },
+  { name: "rust-playground", src: folderIcon.src },
+  { name: "go-playground", src: folderIcon.src },
+  { name: "AM-store", src: folderIcon.src },
+];
+---
+
+<ul class="desktop-files-icons" data-desktop-files-icons aria-label="Desktop files">
+  {entries.map((entry) => (
+    <li class="desktop-files-icon" data-desktop-files-icon title={entry.name}>
+      <picture>
+        <source media="(min-width: 768px)" srcset={entry.src} />
+        <img src={pixel} alt="" width="44" height="44" />
+      </picture>
+      <span class="desktop-files-icon-label">{entry.name}</span>
+    </li>
+  ))}
+</ul>
