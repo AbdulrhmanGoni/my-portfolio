@@ -27,12 +27,13 @@ export type ProjectData = {
     imageAlt: string;
     techStack: string[];
     repoUrl: string;
+    landingPageUrl?: string;
     liveUrl?: string;
     docsUrl?: string;
 }
 
 export type Project =
-    Pick<ProjectData, "name" | "description" | "docsUrl" | "liveUrl"> &
+    Pick<ProjectData, "name" | "description" | "docsUrl" | "liveUrl" | "landingPageUrl"> &
     Partial<Pick<ProjectData, "image" | "imageAlt" | "techStack" | "repoUrl">> &
     { images?: ProjectImage[]; components?: ProjectData[] }
 
@@ -76,7 +77,7 @@ export const projectsData: Project[] = [
         ],
         techStack: ["Deno", "Node", "TypeScript", "Electron", "Svelte", "SQLite", "Playwright test", "Vitest"],
         repoUrl: "https://github.com/AbdulrhmanGoni/denokv-gui-client",
-        liveUrl: "https://abdulrhmangoni.github.io/denokv-gui-client/",
+        landingPageUrl: "https://abdulrhmangoni.github.io/denokv-gui-client/",
     },
     {
         name: "Mecha Agent Platform",

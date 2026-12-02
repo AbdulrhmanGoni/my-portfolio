@@ -46,6 +46,11 @@ const previewImages = project.images?.length
       {project.techStack && <TechStackList techStack={project.techStack} />}
       <div class="project-actions">
         {
+          project.landingPageUrl && (
+            <TermButton link={project.landingPageUrl} text="open --page" />
+          )
+        }
+        {
           project.liveUrl && (
             <TermButton link={project.liveUrl} text="open --live" />
           )
