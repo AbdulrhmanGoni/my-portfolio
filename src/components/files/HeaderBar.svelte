@@ -23,7 +23,7 @@
     canForward: boolean;
     onBack: () => void;
     onForward: () => void;
-    onNavigate: (path: string) => void;
+    onNavigate: (path: string) => void | Promise<void>;
     locationVisible: boolean;
     locationDraft: string;
     locationError: string;

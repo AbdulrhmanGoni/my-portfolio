@@ -77,6 +77,20 @@ export const formatTrashed = (
     ? `${formatModified(trashed, now)}, ${timeFormatter.format(trashed)}`
     : "";
 
+const sizeUnits = ["kB", "MB", "GB", "TB"];
+
+export const formatSize = (bytes: number): string => {
+  if (bytes < 1000) return `${bytes} B`;
+  let value = bytes / 1000;
+  let unit = 0;
+  while (value >= 1000 && unit < sizeUnits.length - 1) {
+    value /= 1000;
+    unit += 1;
+  }
+  const formatted = value < 10 ? value.toFixed(1) : String(Math.round(value));
+  return `${formatted} ${sizeUnits[unit]}`;
+};
+
 export const folder = (
   name: string,
   modified: Date,
@@ -90,6 +104,20 @@ export const folder = (
   modified,
   path: `${parent}/${name}`,
   children,
+});
+
+export const folderSummary = (
+  name: string,
+  modified: Date,
+  itemCount: number,
+  parent: string = HOME,
+): FileEntry => ({
+  name,
+  kind: "folder",
+  size: `${itemCount} items`,
+  owner: OWNER,
+  modified,
+  path: `${parent}/${name}`,
 });
 
 export const file = (

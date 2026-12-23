@@ -13,7 +13,7 @@
     location: Location;
     selected: string | null;
     onSelect: (name: string | null) => void;
-    onNavigate: (path: string) => void;
+    onNavigate: (path: string) => void | Promise<void>;
   } = $props();
 
   const trashColumns = $derived(location.columns === "trash");

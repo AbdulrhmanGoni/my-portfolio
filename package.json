@@ -12,6 +12,7 @@
     "astro": "astro",
     "typecheck": "astro check && svelte-check --tsconfig ./tsconfig.svelte.json",
     "sync:denokv-release": "node scripts/sync-denokv-release-info.mjs",
+    "sync:files-trees": "node scripts/sync-files-trees.mjs",
     "sync:lucide-icons": "node scripts/sync-lucide-icons.mjs"
   },
   "dependencies": {

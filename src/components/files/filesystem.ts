@@ -4,19 +4,20 @@
 // history and breadcrumbs all use the same identifiers. Virtual locations
 // (Recent, Starred, Network, Trash) use plain ids instead of paths.
 
-import { denokvGuiClient } from "./denokvGuiClient";
 import {
   DESKTOP,
   HOME,
   file,
   folder,
+  folderSummary,
   modifiedOn,
   trashedEntry,
   type FileEntry,
   type FileKind,
 } from "./entries";
 import type { IconName } from "./icons";
-import { mechaAgent } from "./mechaAgent";
+import manifest from "./trees/manifest.json";
+import { isTreeId, loadTree, type TreeId } from "./trees";
 
 export { DESKTOP, HOME, type FileEntry, type FileKind };
 
@@ -36,13 +37,39 @@ export type Location = {
   trashBar?: boolean;
 };
 
+type TreeMeta = {
+  id: TreeId;
+  name: string;
+  modified: string;
+  itemCount: number;
+};
+
+const treeMetas: TreeMeta[] = (
+  manifest.trees as Array<Omit<TreeMeta, "id">>
+).map((tree) => {
+  if (!isTreeId(tree.name)) {
+    throw new Error(`Unknown folder tree: ${tree.name}`);
+  }
+  return {
+    id: tree.name,
+    name: tree.name,
+    modified: tree.modified,
+    itemCount: tree.itemCount,
+  };
+});
+
+const lazyEntries = treeMetas.map((tree) =>
+  folderSummary(tree.name, modifiedOn(tree.modified), tree.itemCount, DESKTOP),
+);
+
+const lazyRoots = new Set(treeMetas.map((tree) => `${DESKTOP}/${tree.name}`));
+
 // Single source of truth for the files on the desktop: the desktop icon grid
 // (DesktopFilesIcons.astro) and this Files app's Desktop folder both render
 // this list, in this order.
 export const desktopEntries: FileEntry[] = [
   file("my-secrets.txt", "text", "1.1 kB", modifiedOn("2026-12-22")),
-  denokvGuiClient,
-  mechaAgent,
+  ...lazyEntries,
   folder("OpenCode", modifiedOn("2026-12-16"), [], DESKTOP),
   folder("my-portfolio", modifiedOn("2026-12-21"), [], DESKTOP),
   folder("electron-builder", modifiedOn("2025-12-23"), [], DESKTOP),
@@ -203,8 +230,9 @@ export const locations: Record<string, Location> = {
   },
 };
 
-const registerLocation = (entry: FileEntry): void => {
+const registerLocation = (entry: FileEntry, skipLazyRoots = false): void => {
   if (!entry.path) return;
+  if (skipLazyRoots && lazyRoots.has(entry.path)) return;
   locations[entry.path] = {
     label: entry.name,
     icon: folderIcon(entry.name),
@@ -212,10 +240,47 @@ const registerLocation = (entry: FileEntry): void => {
     entries: entry.children ?? [],
     empty: { icon: "folder", title: "Folder is Empty" },
   };
-  for (const child of entry.children ?? []) registerLocation(child);
+  for (const child of entry.children ?? [])
+    registerLocation(child, skipLazyRoots);
 };
 
-for (const entry of homeEntries) registerLocation(entry);
+for (const entry of homeEntries) registerLocation(entry, true);
+
+const treePromises = new Map<TreeId, Promise<void>>();
+
+const findTree = (path: string): TreeMeta | undefined =>
+  treeMetas.find(
+    (tree) =>
+      path === `${DESKTOP}/${tree.name}` ||
+      path.startsWith(`${DESKTOP}/${tree.name}/`),
+  );
+
+const loadTreeLocations = (tree: TreeId): Promise<void> => {
+  let promise = treePromises.get(tree);
+  if (!promise) {
+    promise = loadTree(tree)
+      .then((root) => {
+        registerLocation(root);
+      })
+      .catch((error) => {
+        treePromises.delete(tree);
+        throw error;
+      });
+    treePromises.set(tree, promise);
+  }
+  return promise;
+};
+
+export const isLazyLocation = (path: string): boolean =>
+  Boolean(findTree(path));
+
+export const ensureLocation = async (path: string): Promise<boolean> => {
+  if (locations[path]) return true;
+  const tree = findTree(path);
+  if (!tree) return false;
+  await loadTreeLocations(tree.id);
+  return Boolean(locations[path]);
+};
 
 export const sidebarSections: Array<
   Array<{ path: string; label: string; icon: IconName }>

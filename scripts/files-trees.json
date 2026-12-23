@@ -1,0 +1,14 @@
+{
+  "trees": [
+    {
+      "name": "denokv-gui-client",
+      "repo": "AbdulrhmanGoni/denokv-gui-client",
+      "ref": "c4fd93309e2b99da8938ad2ee3f463b12f193e58"
+    },
+    {
+      "name": "mecha_agent",
+      "repo": "AbdulrhmanGoni/mecha_agent",
+      "ref": "84840ce333fb717bd946f693af646737ac75229f"
+    }
+  ]
+}

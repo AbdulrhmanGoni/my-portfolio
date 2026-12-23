@@ -2,7 +2,12 @@
   import { onMount } from "svelte";
   import FileList from "./FileList.svelte";
   import HeaderBar from "./HeaderBar.svelte";
-  import { HOME, locations } from "./filesystem";
+  import {
+    ensureLocation,
+    HOME,
+    isLazyLocation,
+    locations,
+  } from "./filesystem";
   import NetworkBar from "./NetworkBar.svelte";
   import Sidebar from "./Sidebar.svelte";
 
@@ -12,6 +17,9 @@
   let locationVisible = $state(false);
   let locationDraft = $state("");
   let locationError = $state("");
+  let pendingPath = $state<string | null>(null);
+  let loadError = $state("");
+  let navigationRequest = 0;
 
   const currentPath = $derived(history[historyIndex]);
   const currentLocation = $derived(locations[currentPath] ?? locations[HOME]);
@@ -20,15 +28,10 @@
     selected = null;
     locationVisible = false;
     locationError = "";
+    loadError = "";
   }
 
-  function navigate(path: string) {
-    if (!locations[path]) return;
-    if (currentPath === path) {
-      locationVisible = false;
-      return;
-    }
-
+  function commitNavigation(path: string) {
     const next = history.slice(0, historyIndex + 1);
     next.push(path);
     history = next;
@@ -36,9 +39,55 @@
     finishNavigation();
   }
 
+  async function navigate(path: string) {
+    const request = ++navigationRequest;
+    pendingPath = null;
+    loadError = "";
+    locationError = "";
+
+    if (currentPath === path) {
+      locationVisible = false;
+      return;
+    }
+
+    if (locations[path]) {
+      commitNavigation(path);
+      return;
+    }
+
+    if (!isLazyLocation(path)) {
+      const message = "Location not found";
+      if (locationVisible) locationError = message;
+      else loadError = message;
+      return;
+    }
+
+    pendingPath = path;
+    try {
+      const exists = await ensureLocation(path);
+      if (request !== navigationRequest) return;
+      if (!exists) {
+        const message = "Location not found";
+        if (locationVisible) locationError = message;
+        else loadError = message;
+        return;
+      }
+      commitNavigation(path);
+    } catch {
+      if (request !== navigationRequest) return;
+      const message = "Couldn't load folder";
+      if (locationVisible) locationError = message;
+      else loadError = message;
+    } finally {
+      if (request === navigationRequest) pendingPath = null;
+    }
+  }
+
   function moveHistory(delta: number) {
     const next = historyIndex + delta;
     if (next < 0 || next >= history.length) return;
+    navigationRequest += 1;
+    pendingPath = null;
     historyIndex = next;
     finishNavigation();
   }
@@ -52,11 +101,7 @@
   function submitLocation() {
     const typed = locationDraft.trim();
     const path = typed === "~" || typed === "~/" ? HOME : typed;
-    if (locations[path]) {
-      navigate(path);
-      return;
-    }
-    locationError = "Location not found";
+    void navigate(path);
   }
 
   function handleKeyDown(event: KeyboardEvent) {
@@ -92,7 +137,7 @@
 <div class="nautilus">
   <Sidebar currentPath={currentPath} onNavigate={navigate} />
 
-  <main class="nautilus-main">
+  <main class="nautilus-main" aria-busy={pendingPath !== null}>
     <HeaderBar
       path={currentPath}
       canBack={historyIndex > 0}
@@ -120,6 +165,12 @@
 
     {#if currentLocation.networkBar}
       <NetworkBar />
+    {/if}
+
+    {#if pendingPath}
+      <div class="file-status" role="status">Loading…</div>
+    {:else if loadError}
+      <div class="file-status is-error" role="status">{loadError}</div>
     {/if}
   </main>
 </div>
