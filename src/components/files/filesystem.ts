@@ -1,0 +1,239 @@
+// Static, display-only filesystem for the Files demo.
+//
+// Locations are keyed by the path shown in the location bar, so navigation,
+// history and breadcrumbs all use the same identifiers. Virtual locations
+// (Recent, Starred, Network, Trash) use plain ids instead of paths.
+
+import { denokvGuiClient } from "./denokvGuiClient";
+import {
+  DESKTOP,
+  HOME,
+  file,
+  folder,
+  modifiedOn,
+  trashedEntry,
+  type FileEntry,
+  type FileKind,
+} from "./entries";
+import type { IconName } from "./icons";
+import { mechaAgent } from "./mechaAgent";
+
+export { DESKTOP, HOME, type FileEntry, type FileKind };
+
+export type EmptyState = {
+  icon: IconName;
+  title: string;
+  subtitle?: string;
+};
+
+export type Location = {
+  label: string;
+  icon: IconName;
+  columns: "standard" | "trash" | "none";
+  entries: FileEntry[];
+  empty?: EmptyState;
+  networkBar?: boolean;
+  trashBar?: boolean;
+};
+
+// Single source of truth for the files on the desktop: the desktop icon grid
+// (DesktopFilesIcons.astro) and this Files app's Desktop folder both render
+// this list, in this order.
+export const desktopEntries: FileEntry[] = [
+  file("my-secrets.txt", "text", "1.1 kB", modifiedOn("2026-12-22")),
+  denokvGuiClient,
+  mechaAgent,
+  folder("OpenCode", modifiedOn("2026-12-16"), [], DESKTOP),
+  folder("my-portfolio", modifiedOn("2026-12-21"), [], DESKTOP),
+  folder("electron-builder", modifiedOn("2025-12-23"), [], DESKTOP),
+  file("resume.pdf", "pdf", "184 kB", modifiedOn("2026-12-09")),
+  file("setup.sh", "script", "3.4 kB", modifiedOn("2026-12-21")),
+  folder("wallpapers", modifiedOn("2026-11-23"), [], DESKTOP),
+  folder("bilal@king.it", modifiedOn("2025-12-23"), [], DESKTOP),
+  file("runtime-raw-tcp-test.code-workspace", "file", "2.3 kB", modifiedOn("2026-09-24")),
+  file("denokv-gui-client-1.32.1-linux-amd64.deb", "deb", "98.4 MB", modifiedOn("2026-011-03")),
+  folder("zig-playground", modifiedOn("2025-12-23"), [], DESKTOP),
+  folder("rust-playground", modifiedOn("2026-08-25"), [], DESKTOP),
+  folder("go-playground", modifiedOn("2026-11-23"), [], DESKTOP),
+  folder("AM-store", modifiedOn("2026-07-26"), [], DESKTOP),
+  file("Dr. Stone Reboot: Byakuya.pdf", "pdf", "29.3 MB", modifiedOn("2026-01-03")),
+  file("2025 El Clásico highlights.mp4", "video", "250.7 MB", modifiedOn("2026-9-18")),
+];
+
+const homeEntries: FileEntry[] = [
+  folder("Android", modifiedOn("2026-11-23"), []),
+  folder("chess-board-bench", modifiedOn("2026-09-24"), []),
+  folder("cloudflair", modifiedOn("2026-10-24"), []),
+  folder("commit-and-tag-version", modifiedOn("2026-11-25"), []),
+  folder("Desktop", modifiedOn("2026-12-21"), desktopEntries),
+  folder("Documents", modifiedOn("2026-12-09"), [
+    file("manar-platform-questions.docx", "docx", "100 kB", modifiedOn("2026-11-23")),
+    file("manar-project-presentation.pdf", "pdf", "387.8 kB", modifiedOn("2026-11-23")),
+    file("contractors.xlsx", "xlsx", "32.7 kB", modifiedOn("2026-12-02")),
+  ]),
+  folder("Downloads", modifiedOn("2026-12-21"), [
+    file("cachyos-desktop-linux-260628.iso", "iso", "3.2 GB", modifiedOn("2026-12-19")),
+    file("ventoy-1.1.17-linux.tar.gz", "archive", "20 MB", modifiedOn("2026-10-24")),
+    file("detective-conan-wallpaper.jpg", "image", "2.7 MB", modifiedOn("2026-12-16")),
+    file("Dr.Stone-manga-wallpaper.png", "image", "1.3 MB", modifiedOn("2026-12-16")),
+    file("one-piece-wallpaper.jpg", "image", "2.5 MB", modifiedOn("2026-12-16")),
+    file("Inuyasha-wallpaper.webp", "image", "1.4 MB", modifiedOn("2026-12-16")),
+  ]),
+  folder("excel-test", modifiedOn("2026-10-24"), []),
+  folder("ghostling", modifiedOn("2026-08-25"), []),
+  folder("go", modifiedOn("2026-08-25"), []),
+  folder("go-projects", modifiedOn("2025-12-23"), []),
+  folder("latest-barca-match", modifiedOn("2026-05-27"), []),
+  folder("LLMs_TDM", modifiedOn("2024-12-23"), []),
+  folder("manar", modifiedOn("2026-12-02"), []),
+  folder("miniconda3", modifiedOn("2025-12-23"), []),
+  folder("Music", modifiedOn("2026-07-26"), [
+    file("Kimi Ga Ireba - Detective Conan - Full OP Theme Song.mp3", "music", "5.1 MB", modifiedOn("2026-07-26")),
+  ]),
+  folder("Pictures", modifiedOn("2026-12-02"), [
+    folder("Screenshots", modifiedOn("2026-10-08"), [
+      file("Screenshot From 2026-10-08 11-10-12.png", "image", "51 kB", modifiedOn("2026-10-08")),
+    ]),
+    file("profile.png", "image", "820 kB", modifiedOn("2026-12-02")),
+    file("wallpaper-forest.jpg", "image", "1.4 MB", modifiedOn("2026-12-02")),
+  ]),
+  folder("problems-solving", modifiedOn("2025-12-23"), []),
+  folder("Templates", modifiedOn("2024-12-23"), []),
+  folder("Videos", modifiedOn("2025-8-13"), [
+    file("From TCP to HTTP | Full Course by @ThePrimeagen.mp4", "video", "2.3 GB", modifiedOn("2025-8-13")),
+    file("Attack on Titan Season 3, Episode 17.mp4", "video", "412 MB", modifiedOn("2022-1-13")),
+    file("Neymar Skills 2014-2017.mp4", "video", "318 MB", modifiedOn("2018-4-30")),
+    file("Naruto Shippuden, Episode 420.mp4", "video", "258 MB", modifiedOn("2019-5-27")),
+    file("Assassination Classroom, S2 - E24, Graduation Time.mp4", "video", "289 MB", modifiedOn("2023-1-13")),
+  ]),
+];
+
+const sidebarIcons: Record<string, IconName> = {
+  Documents: "documents",
+  Downloads: "downloads",
+  Music: "music",
+  Pictures: "pictures",
+  Videos: "videos",
+};
+
+const folderIcon = (name: string): IconName => sidebarIcons[name] ?? "folder";
+
+export const locations: Record<string, Location> = {
+  [HOME]: {
+    label: "Home",
+    icon: "home",
+    columns: "standard",
+    entries: homeEntries,
+  },
+  recent: {
+    label: "Recent",
+    icon: "recent",
+    columns: "none",
+    entries: [],
+    empty: { icon: "recent", title: "No Recent Files" },
+  },
+  starred: {
+    label: "Starred",
+    icon: "star",
+    columns: "none",
+    entries: [],
+    empty: { icon: "star", title: "No Starred Files" },
+  },
+  network: {
+    label: "Network",
+    icon: "network",
+    columns: "none",
+    entries: [],
+    empty: {
+      icon: "network",
+      title: "No Known Connections",
+      subtitle: "Enter an address to connect to a network location.",
+    },
+    networkBar: true,
+  },
+  trash: {
+    label: "Trash",
+    icon: "trash",
+    columns: "trash",
+    entries: [
+      trashedEntry(
+        "windows-manager-test",
+        "folder",
+        "33 items",
+        modifiedOn("2026-10-22T17:30"),
+        "Desktop"
+      ),
+      trashedEntry(
+        "python-cheat-sheet.pdf",
+        "pdf",
+        "215 kB",
+        modifiedOn("2026-12-22T17:30"),
+        "Downloads"
+      ),
+      trashedEntry(
+        "opencode-desktop-electron-linux-amd64.deb",
+        "deb",
+        "250 MB",
+        modifiedOn("2026-12-09T13:47"),
+        "Downloads"
+      ),
+      trashedEntry(
+        "docker-desktop-amd64.deb",
+        "deb",
+        "481 MB",
+        modifiedOn("2026-12-09T13:20"),
+        "Downloads"
+      ),
+      trashedEntry(
+        "Screenshot From 2026-12-21 02-27-12.png",
+        "image",
+        "48 kB",
+        modifiedOn("2026-12-21T02:27"),
+        "Pictures/Screenshots"
+      ),
+      trashedEntry(
+        "Screenshot From 2026-12-22 08-52-09.png",
+        "image",
+        "42 kB",
+        modifiedOn("2026-12-22T08:52"),
+        "Pictures/Screenshots"
+      ),
+    ],
+    trashBar: true,
+  },
+};
+
+const registerLocation = (entry: FileEntry): void => {
+  if (!entry.path) return;
+  locations[entry.path] = {
+    label: entry.name,
+    icon: folderIcon(entry.name),
+    columns: "standard",
+    entries: entry.children ?? [],
+    empty: { icon: "folder", title: "Folder is Empty" },
+  };
+  for (const child of entry.children ?? []) registerLocation(child);
+};
+
+for (const entry of homeEntries) registerLocation(entry);
+
+export const sidebarSections: Array<
+  Array<{ path: string; label: string; icon: IconName }>
+> = [
+    [
+      { path: HOME, label: "Home", icon: "home" },
+      { path: "recent", label: "Recent", icon: "recent" },
+      { path: "starred", label: "Starred", icon: "star" },
+      { path: "network", label: "Network", icon: "network" },
+      { path: "trash", label: "Trash", icon: "trash" },
+    ],
+    [
+      { path: DESKTOP, label: "Desktop", icon: "folder" },
+      { path: `${HOME}/Documents`, label: "Documents", icon: "documents" },
+      { path: `${HOME}/Music`, label: "Music", icon: "music" },
+      { path: `${HOME}/Pictures`, label: "Pictures", icon: "pictures" },
+      { path: `${HOME}/Videos`, label: "Videos", icon: "videos" },
+      { path: `${HOME}/Downloads`, label: "Downloads", icon: "downloads" },
+    ],
+  ];
+

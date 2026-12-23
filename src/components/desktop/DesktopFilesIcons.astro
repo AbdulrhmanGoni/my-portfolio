@@ -1,41 +1,47 @@
 ---
-// Decorative shortcuts listed in a column on the right edge of the desktop.
-// They can be selected but never opened; the assets live in
-// src/assets/desktop/icons.
-import folderIcon from "../../assets/desktop/icons/folder.png";
-import textIcon from "../../assets/desktop/icons/text-x-generic.png";
-import shellIcon from "../../assets/desktop/icons/application-x-shellscript.png";
-import pdfIcon from "../../assets/desktop/icons/application-pdf.png";
-import genericIcon from "../../assets/desktop/icons/application-x-generic.svg";
+import folderIcon from "../../assets/files/folder@6x.png";
+import fileIcon from "../../assets/files/file.svg";
+import textIcon from "../../assets/files/text@6x.png";
+import imageIcon from "../../assets/files/image@6x.png";
+import archiveIcon from "../../assets/files/archive@6x.png";
+import musicIcon from "../../assets/files/music@6x.png";
+import videoIcon from "../../assets/files/video@6x.png";
+import pdfIcon from "../../assets/files/pdf@6x.png";
+import scriptIcon from "../../assets/files/script@6x.png";
+import isoIcon from "../../assets/files/iso@6x.png";
+import docxIcon from "../../assets/files/docx@6x.png";
+import xlsxIcon from "../../assets/files/xlsx@6x.png";
+import debIcon from "../../assets/files/deb@6x.png";
+import {
+  desktopEntries,
+  type FileKind,
+} from "../files/filesystem";
 
-// The icons are hidden below 768px. A <source> with a non-matching media query
-// is never fetched, so small screens keep the 1x1 transparent fallback — the
-// same trick SidebarIcon uses. Keep the breakpoint in sync with the
-// .desktop-files-icons rule in main.css.
+// Below 768px a non-matching <source> is never fetched, so the transparent
+// fallback shows (same trick as SidebarIcon). Keep in sync with
+// .desktop-files-icons in main.css.
 const pixel = "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=";
 
-type DesktopEntry = {
-  name: string;
-  src: string;
+const iconByKind: Record<FileKind, string> = {
+  folder: folderIcon.src,
+  file: fileIcon.src,
+  text: textIcon.src,
+  image: imageIcon.src,
+  archive: archiveIcon.src,
+  music: musicIcon.src,
+  video: videoIcon.src,
+  pdf: pdfIcon.src,
+  script: scriptIcon.src,
+  iso: isoIcon.src,
+  docx: docxIcon.src,
+  xlsx: xlsxIcon.src,
+  deb: debIcon.src,
 };
 
-const entries: DesktopEntry[] = [
-  { name: "my-secrets.txt", src: textIcon.src },
-  { name: "denokv-gui-client", src: folderIcon.src },
-  { name: "mecha_agent", src: folderIcon.src },
-  { name: "OpenCode", src: folderIcon.src },
-  { name: "my-portfolio", src: folderIcon.src },
-  { name: "electron-builder", src: folderIcon.src },
-  { name: "resume.pdf", src: pdfIcon.src },
-  { name: "setup.sh", src: shellIcon.src },
-  { name: "wallpapers", src: folderIcon.src },
-  { name: "bilal@king.it", src: folderIcon.src },
-  { name: "runtime-raw-tcp-test.code-workspace", src: genericIcon.src },
-  { name: "zig-playground", src: folderIcon.src },
-  { name: "rust-playground", src: folderIcon.src },
-  { name: "go-playground", src: folderIcon.src },
-  { name: "AM-store", src: folderIcon.src },
-];
+const entries = desktopEntries.map((entry) => ({
+  name: entry.name,
+  src: iconByKind[entry.kind],
+}));
 ---
 
 <ul class="desktop-files-icons" data-desktop-files-icons aria-label="Desktop files">
