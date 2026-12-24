@@ -58,9 +58,18 @@ const treeMetas: TreeMeta[] = (
   };
 });
 
-const lazyEntries = treeMetas.map((tree) =>
-  folderSummary(tree.name, modifiedOn(tree.modified), tree.itemCount, DESKTOP),
+const lazyEntries = new Map<TreeId, FileEntry>(
+  treeMetas.map((tree) => [
+    tree.id,
+    folderSummary(tree.name, modifiedOn(tree.modified), tree.itemCount, DESKTOP),
+  ]),
 );
+
+const lazyEntry = (id: TreeId): FileEntry => {
+  const entry = lazyEntries.get(id);
+  if (!entry) throw new Error(`Missing folder tree: ${id}`);
+  return entry;
+};
 
 const lazyRoots = new Set(treeMetas.map((tree) => `${DESKTOP}/${tree.name}`));
 
@@ -69,14 +78,15 @@ const lazyRoots = new Set(treeMetas.map((tree) => `${DESKTOP}/${tree.name}`));
 // this list, in this order.
 export const desktopEntries: FileEntry[] = [
   file("my-secrets.txt", "text", "1.1 kB", modifiedOn("2026-12-22")),
-  ...lazyEntries,
+  lazyEntry("denokv-gui-client"),
+  lazyEntry("mecha_agent"),
   folder("OpenCode", modifiedOn("2026-12-16"), [], DESKTOP),
-  folder("my-portfolio", modifiedOn("2026-12-21"), [], DESKTOP),
+  lazyEntry("my-portfolio"),
   folder("electron-builder", modifiedOn("2025-12-23"), [], DESKTOP),
   file("resume.pdf", "pdf", "184 kB", modifiedOn("2026-12-09")),
   file("setup.sh", "script", "3.4 kB", modifiedOn("2026-12-21")),
   folder("wallpapers", modifiedOn("2026-11-23"), [], DESKTOP),
-  folder("bilal@king.it", modifiedOn("2025-12-23"), [], DESKTOP),
+  lazyEntry("bilal@king.it"),
   file("runtime-raw-tcp-test.code-workspace", "file", "2.3 kB", modifiedOn("2026-09-24")),
   file("denokv-gui-client-1.32.1-linux-amd64.deb", "deb", "98.4 MB", modifiedOn("2026-011-03")),
   folder("zig-playground", modifiedOn("2025-12-23"), [], DESKTOP),
@@ -90,7 +100,7 @@ export const desktopEntries: FileEntry[] = [
 const homeEntries: FileEntry[] = [
   folder("Android", modifiedOn("2026-11-23"), []),
   folder("chess-board-bench", modifiedOn("2026-09-24"), []),
-  folder("cloudflair", modifiedOn("2026-10-24"), []),
+  folder("cloudflair-stuff", modifiedOn("2026-10-24"), []),
   folder("commit-and-tag-version", modifiedOn("2026-11-25"), []),
   folder("Desktop", modifiedOn("2026-12-21"), desktopEntries),
   folder("Documents", modifiedOn("2026-12-09"), [
@@ -108,12 +118,9 @@ const homeEntries: FileEntry[] = [
   ]),
   folder("excel-test", modifiedOn("2026-10-24"), []),
   folder("ghostling", modifiedOn("2026-08-25"), []),
-  folder("go", modifiedOn("2026-08-25"), []),
-  folder("go-projects", modifiedOn("2025-12-23"), []),
   folder("latest-barca-match", modifiedOn("2026-05-27"), []),
   folder("LLMs_TDM", modifiedOn("2024-12-23"), []),
   folder("manar", modifiedOn("2026-12-02"), []),
-  folder("miniconda3", modifiedOn("2025-12-23"), []),
   folder("Music", modifiedOn("2026-07-26"), [
     file("Kimi Ga Ireba - Detective Conan - Full OP Theme Song.mp3", "music", "5.1 MB", modifiedOn("2026-07-26")),
   ]),

@@ -158,7 +158,7 @@ async function fetchTree(tree) {
   if (!/^[\w.-]+\/[\w.-]+$/.test(tree.repo)) {
     throw new Error(`Invalid repository name: ${tree.repo}`);
   }
-  if (!/^[\w.-]+$/.test(tree.name)) {
+  if (!/^[\w.@-]+$/.test(tree.name)) {
     throw new Error(`Invalid tree name: ${tree.name}`);
   }
 

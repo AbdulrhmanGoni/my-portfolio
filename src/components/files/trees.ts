@@ -21,6 +21,8 @@ type PackedTree = {
 const treeLoaders = {
   "denokv-gui-client": () => import("./trees/denokv-gui-client.json"),
   mecha_agent: () => import("./trees/mecha_agent.json"),
+  "my-portfolio": () => import("./trees/my-portfolio.json"),
+  "bilal@king.it": () => import("./trees/bilal@king.it.json"),
 } as const;
 
 export type TreeId = keyof typeof treeLoaders;

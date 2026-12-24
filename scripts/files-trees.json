@@ -9,6 +9,16 @@
       "name": "mecha_agent",
       "repo": "AbdulrhmanGoni/mecha_agent",
       "ref": "84840ce333fb717bd946f693af646737ac75229f"
+    },
+    {
+      "name": "my-portfolio",
+      "repo": "AbdulrhmanGoni/my-portfolio",
+      "ref": "0f08f36ffa5c667c792bf06be94e0acd5c99d880"
+    },
+    {
+      "name": "bilal@king.it",
+      "repo": "AbdulrhmanGoni/bilal",
+      "ref": "c0d3a7dd2a423cac9b5bad2b8cb1bea919e104b8"
     }
   ]
 }
