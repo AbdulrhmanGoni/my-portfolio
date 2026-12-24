@@ -97,6 +97,7 @@
               <EntryIcon
                 name={entry.kind}
                 size={16}
+                hidden={entry.name.startsWith(".")}
                 class="file-type-icon"
               />
               <span class="file-name-wrap">

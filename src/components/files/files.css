@@ -431,6 +431,10 @@ button {
   flex-shrink: 0;
 }
 
+.file-type-icon.is-hidden {
+  filter: brightness(0.7);
+}
+
 .file-name-wrap {
   display: flex;
   flex-direction: column;

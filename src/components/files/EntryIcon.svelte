@@ -4,12 +4,18 @@
   let {
     name,
     size = 16,
+    hidden = false,
     class: className = "",
-  }: { name: EntryIconName; size?: number; class?: string } = $props();
+  }: {
+    name: EntryIconName;
+    size?: number;
+    hidden?: boolean;
+    class?: string;
+  } = $props();
 </script>
 
 <img
-  class={className}
+  class={[className, { "is-hidden": hidden }]}
   src={ENTRY_ICONS[name].src}
   srcset={ENTRY_ICONS[name].srcset}
   width={size}
